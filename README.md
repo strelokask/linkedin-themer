@@ -2,8 +2,9 @@
 
 A small Chrome extension (Manifest V3) that re-themes LinkedIn beyond the
 built-in light/dark modes. Pick a preset — **Dim, Solarized (Light/Dark),
-Sepia, Nord, High Contrast** — and it's applied instantly to every open
-LinkedIn tab and remembered across sessions.
+Sepia, Nord, High Contrast** — or build your **own palette** with color
+pickers. Themes apply instantly to every open LinkedIn tab and are remembered
+across sessions.
 
 It works by injecting a `<style>` tag into linkedin.com that overrides
 LinkedIn's Artdeco design tokens (CSS variables) plus a few key surfaces. A
@@ -47,6 +48,19 @@ linkedin-themer/
 
 Your choice is saved with `chrome.storage.sync`, so it follows your Chrome
 profile to other machines where you're signed in.
+
+### Build your own colors
+
+1. In the popup, pick **Custom…**. A color editor appears below the list.
+2. Each row is one palette slot — **Background, Cards / panels, Inputs /
+   nested, Text, Muted text, Borders, Accent, Text on accent**. Click a swatch
+   and choose any color; the LinkedIn tab updates live as you drag.
+3. The dark/light "color-scheme" (scrollbars, native controls) is picked
+   automatically from your background brightness.
+4. **Reset to default** restores the starting palette.
+
+Your custom palette is stored as `customPalette` in `chrome.storage.sync`
+alongside the selected theme.
 
 ---
 
@@ -107,9 +121,5 @@ generated from `THEMES`).
 - The extension has no custom icon yet, so Chrome shows a default puzzle piece.
   To add one: drop `icons/icon16.png`, `icon48.png`, `icon128.png` in the folder
   and add an `"icons"` block + `"action.default_icon"` to `manifest.json`.
-- **Planned:** a custom theme editor in the popup (color pickers writing a
-  user-defined palette to storage), and per-page accent overrides.
-
-> ⚠️ Unofficial, not affiliated with LinkedIn. Restyles pages locally in your
-> browser only. Review LinkedIn's Terms before publishing to the Chrome Web
-> Store.
+- **Planned:** save multiple named custom palettes, import/export themes, and
+  per-page accent overrides.

@@ -10,9 +10,10 @@
   "use strict";
 
   const STYLE_ID = "linkedin-themer-style";
-  const { THEMES, buildCss } = window.LinkedInThemer;
+  const { THEMES, buildCss, schemeForBg, CUSTOM_SEED } = window.LinkedInThemer;
 
   let currentCss = "";
+  const state = { theme: "default", customPalette: CUSTOM_SEED };
 
   function ensureStyleEl() {
     let el = document.getElementById(STYLE_ID);
@@ -25,21 +26,34 @@
     return el;
   }
 
-  function apply(themeId) {
-    const theme = THEMES[themeId] || THEMES.default;
-    currentCss = buildCss(theme);
+  /** Resolve the theme to render — the custom one is built from stored colors. */
+  function resolveTheme() {
+    if (state.theme === "custom") {
+      const palette = state.customPalette || CUSTOM_SEED;
+      return { scheme: schemeForBg(palette.bg), palette };
+    }
+    return THEMES[state.theme] || THEMES.default;
+  }
+
+  function apply() {
+    currentCss = buildCss(resolveTheme());
     ensureStyleEl().textContent = currentCss;
-    document.documentElement.setAttribute("data-linkedin-theme", themeId);
+    document.documentElement.setAttribute("data-linkedin-theme", state.theme);
   }
 
   // Initial load.
-  chrome.storage.sync.get({ theme: "default" }, ({ theme }) => apply(theme));
+  chrome.storage.sync.get(state, (saved) => {
+    state.theme = saved.theme;
+    state.customPalette = saved.customPalette;
+    apply();
+  });
 
-  // React to selections made in the popup.
+  // React to selections / live edits made in the popup.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if ((area === "sync" || area === "local") && changes.theme) {
-      apply(changes.theme.newValue);
-    }
+    if (area !== "sync" && area !== "local") return;
+    if (changes.theme) state.theme = changes.theme.newValue;
+    if (changes.customPalette) state.customPalette = changes.customPalette.newValue;
+    if (changes.theme || changes.customPalette) apply();
   });
 
   // Keep our style present and current despite SPA re-renders.

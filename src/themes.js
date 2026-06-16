@@ -41,16 +41,6 @@
       palette: null // null = no override, restores the original look
     },
 
-    dim: {
-      label: "Dim Dark",
-      scheme: "dark",
-      palette: {
-        bg: "#1b1f23", surface: "#24292e", surfaceAlt: "#2d333b",
-        text: "#e6edf3", textMuted: "#9aa5b1", border: "#30363d",
-        accent: "#4493f8", accentText: "#ffffff"
-      }
-    },
-
     "solarized-dark": {
       label: "Solarized Dark",
       scheme: "dark",
@@ -68,36 +58,6 @@
         bg: "#fdf6e3", surface: "#eee8d5", surfaceAlt: "#e6dfc8",
         text: "#586e75", textMuted: "#93a1a1", border: "#ded8c3",
         accent: "#268bd2", accentText: "#ffffff"
-      }
-    },
-
-    sepia: {
-      label: "Sepia",
-      scheme: "light",
-      palette: {
-        bg: "#f4ecd8", surface: "#efe6d0", surfaceAlt: "#e8dcc0",
-        text: "#5b4636", textMuted: "#8a7a66", border: "#ddcfb4",
-        accent: "#8b5e34", accentText: "#ffffff"
-      }
-    },
-
-    nord: {
-      label: "Nord",
-      scheme: "dark",
-      palette: {
-        bg: "#2e3440", surface: "#3b4252", surfaceAlt: "#434c5e",
-        text: "#eceff4", textMuted: "#d8dee9", border: "#4c566a",
-        accent: "#88c0d0", accentText: "#2e3440"
-      }
-    },
-
-    "high-contrast": {
-      label: "High Contrast",
-      scheme: "dark",
-      palette: {
-        bg: "#000000", surface: "#000000", surfaceAlt: "#0a0a0a",
-        text: "#ffffff", textMuted: "#d0d0d0", border: "#ffffff",
-        accent: "#ffd400", accentText: "#000000"
       }
     },
 

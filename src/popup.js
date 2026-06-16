@@ -115,10 +115,10 @@
     if (isCustom) renderEditor();
   }
 
+  // Reset = go back to LinkedIn's original look (theming off).
   resetEl.addEventListener("click", () => {
-    palette = { ...CUSTOM_SEED };
-    save();
-    render("custom");
+    chrome.storage.sync.set({ theme: "default" });
+    render("default");
   });
 
   chrome.storage.sync.get(

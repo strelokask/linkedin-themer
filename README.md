@@ -1,10 +1,9 @@
 # LinkedIn Themer
 
 A small Chrome extension (Manifest V3) that re-themes LinkedIn beyond the
-built-in light/dark modes. Pick a preset — **Dim, Solarized (Light/Dark),
-Sepia, Nord, High Contrast** — or build your **own palette** with color
-pickers. Themes apply instantly to every open LinkedIn tab and are remembered
-across sessions.
+built-in light/dark modes. Pick a preset — **Solarized Dark** or **Solarized
+Light** — or build your **own palette** with color pickers. Themes apply
+instantly to every open LinkedIn tab and are remembered across sessions.
 
 It works by injecting a `<style>` tag into linkedin.com that overrides
 LinkedIn's Artdeco design tokens (CSS variables) plus a few key surfaces. A
